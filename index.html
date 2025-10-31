@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Currency Converter with Auto Tax</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Currency Converter 💰</h1>
+    <p>Convert your money and automatically calculate tax</p>
+
+    <label>Enter Amount:</label><br>
+    <input type="number" id="amount" placeholder="Enter amount"><br><br>
+
+    <label>From Currency:</label><br>
+    <select id="from">
+      <option value="USD">USD</option>
+      <option value="INR">INR</option>
+      <option value="EUR">EUR</option>
+    </select><br><br>
+
+    <label>To Currency:</label><br>
+    <select id="to">
+      <option value="INR">INR</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+    </select><br><br>
+
+    <button onclick="convertCurrency()">Convert</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function convertCurrency() {
+      // Get user input
+      let amount = parseFloat(document.getElementById("amount").value);
+      let from = document.getElementById("from").value;
+      let to = document.getElementById("to").value;
+
+      // For now, use a sample exchange rate and tax (simulation)
+      let rate = 83.25; // Example USD -> INR
+      let taxPercent = 18; // Example tax
+
+      let converted = amount * rate;
+      let tax = (converted * taxPercent) / 100;
+      let total = converted + tax;
+
+      // Display results
+      document.getElementById("result").innerHTML = `
+        <p>Exchange Rate (example): 1 ${from} = ${rate} ${to}</p>
+        <p>Converted Amount: ${converted.toFixed(2)} ${to}</p>
+        <p>Tax (${taxPercent}%): ${tax.toFixed(2)} ${to}</p>
+        <h3>Total After Tax: ${total.toFixed(2)} ${to}</h3>
+      `;
+    }
+  </script>
+</body>
+</html>
